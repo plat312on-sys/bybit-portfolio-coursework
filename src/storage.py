@@ -52,7 +52,9 @@ class Storage:
 
     def load_snapshot(self):
         with self._connect() as connection:
-            row = connection.execute('SELECT payload FROM snapshot WHERE id=1').fetchone()
+            row = connection.execute(
+                'SELECT payload FROM snapshot WHERE id=1'
+            ).fetchone()
             return json.loads(row[0]) if row else None
 
     def save_operations(self, history):
@@ -72,8 +74,10 @@ class Storage:
                         connection.execute('INSERT INTO operations VALUES (?, ?)',
                                            (operation.id, payload))
                         added += 1
-                connection.execute('INSERT OR REPLACE INTO metadata VALUES (1, ?, ?)',
-                                   (int(history.complete), int(history.initial_cost_known)))
+                connection.execute(
+                    'INSERT OR REPLACE INTO metadata VALUES (1, ?, ?)',
+                    (int(history.complete), int(history.initial_cost_known)),
+                )
             return added
         except sqlite3.Error as error:
             raise StorageError('Ошибка сохранения истории') from error
@@ -93,4 +97,5 @@ class Storage:
                 if value[key] is not None:
                     value[key] = Decimal(value[key])
             operations.append(Operation(**value))
-        return History(tuple(operations), bool(meta and meta[0]), bool(meta and meta[1]))
+        return History(tuple(operations), bool(meta and meta[0]),
+                       bool(meta and meta[1]))
