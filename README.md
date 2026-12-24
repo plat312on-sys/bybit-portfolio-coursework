@@ -58,11 +58,24 @@ SOL: остаток 15, себестоимость 378.75, результат +2
 - src/report.py — таблица, 2 графика, текстовые выводы.
 - docs/ — бэклог, доска, требования, архитектура, ретроспектива и защита.
 
-## История Git
+## История Git и проверка изменений
 
-Созданы три локальные ветки с изменениями:
-feature/portfolio, feature/import-storage, feature/report.
-Если исходники получены из ZIP, история сохранена в файле history.bundle.
-Восстановление: `git clone history.bundle restored-project`, затем
-`git -C restored-project switch feature/report`.
-Порядок трёх PR описан в docs/git.md. Удалённые PR пока не созданы.
+Проект опубликован: https://github.com/plat312on-sys/bybit-portfolio-coursework
+Рабочая версия до завершения ревью находится в ветке feature/report.
+
+```sh
+git clone https://github.com/plat312on-sys/bybit-portfolio-coursework.git
+cd bybit-portfolio-coursework
+git switch feature/report
+```
+
+- PR № 1: расчёт стоимости и структуры портфеля.
+- PR № 2: CSV, SQLite и себестоимость.
+- PR № 3: отчёт, два графика и полный запуск MVP.
+
+- https://github.com/plat312on-sys/bybit-portfolio-coursework/pull/1
+- https://github.com/plat312on-sys/bybit-portfolio-coursework/pull/2
+- https://github.com/plat312on-sys/bybit-portfolio-coursework/pull/3
+
+CI запускает flake8 и pytest при push и pull_request.
+Независимое одобрение и слияние в main пока ожидаются.
