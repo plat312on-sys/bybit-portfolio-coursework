@@ -1,0 +1,6 @@
+id,time,coin,kind,quantity,price_usdt,fee,fee_coin
+sol-1,2026-11-01T10:00:00Z,SOL,buy,10,30,3,USDT
+sol-2,2026-11-02T10:00:00Z,SOL,buy,10,20,2,USDT
+sol-3,2026-11-03T10:00:00Z,SOL,sell,5,25,0,USDT
+btc-1,2026-11-01T11:00:00Z,BTC,buy,0.01,20000,1,USDT
+eth-1,2026-11-01T12:00:00Z,ETH,buy,0.2,1000,2,USDT
